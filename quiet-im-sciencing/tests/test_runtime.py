@@ -341,7 +341,7 @@ class RuntimeTests(unittest.TestCase):
         project=Path(self.temp.name)/"user-project"
         output=self.cli("export", "--project", str(project))
         folder=project/"quiet-im-sciencing"
-        self.assertEqual(Path(output["output"]),folder/"dashboard.html")
+        self.assertEqual(Path(output["output"]).resolve(),(folder/"dashboard.html").resolve())
         self.assertTrue((folder/"run.jsonld").is_file())
         self.assertTrue((folder/"README.md").is_file())
         self.assertTrue((folder/"assets/logo.png").is_file())
@@ -350,7 +350,7 @@ class RuntimeTests(unittest.TestCase):
         self.assertNotIn('id="theme"',html)
         self.assertEqual(json.loads((folder/"run.jsonld").read_text())["@id"],qis.load(self.path)["@id"])
         default=self.cli("export")
-        self.assertEqual(Path(default["output"]),Path(self.temp.name)/"quiet-im-sciencing/dashboard.html")
+        self.assertEqual(Path(default["output"]).resolve(),(Path(self.temp.name)/"quiet-im-sciencing/dashboard.html").resolve())
 
     def test_folder_export_dry_run_collision_and_source_protection(self):
         self.cli("init")
@@ -379,3 +379,4 @@ class RuntimeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
