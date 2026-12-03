@@ -1,0 +1,59 @@
+{
+  "repository": "himanshu5trpth/healthcare-world-model-kg",
+  "measurements": {
+    "totalNodes": 40324,
+    "uniqueNodes": 40324,
+    "totalEdges": 100905,
+    "uniqueEdges": 100905,
+    "missingGraphEndpoints": 0,
+    "architectureComponents": 15,
+    "architectureNodeReferences": 1327,
+    "architectureEdgeReferences": 1057,
+    "missingArchitectureNodes": 0,
+    "missingArchitectureEdges": 0,
+    "reportedTotalNodes": 40324,
+    "reportedEdges": 100905,
+    "snapshotHashMatches": true
+  },
+  "results": {
+    "graphIntegrity": true,
+    "architectureReferencesResolve": true,
+    "publishedCountsMatch": true,
+    "snapshotHashMatches": true
+  },
+  "missingEndpointExamples": [],
+  "missingArchitectureNodeExamples": [],
+  "missingArchitectureEdgeExamples": [],
+  "inputFiles": [
+    {
+      "path": "site/data/graph/nodes.jsonl",
+      "sha256": "4a974e2a6fd8a9de7a74c2a17b91dd2fdb3a13c747dc41121572e1e1536d0d2a"
+    },
+    {
+      "path": "site/data/graph/catalog_nodes.jsonl",
+      "sha256": "3db61d64aaa68ca235ca7743fdbacc61d0d634401bbb0b4822a3ff3ee22ebfcf"
+    },
+    {
+      "path": "site/data/graph/edges.jsonl",
+      "sha256": "a50858fddb8e7278a7a7eb5a480930e82762c9294198f5b1899d72394bec4a8a"
+    },
+    {
+      "path": "site/data/architecture-evidence.json",
+      "sha256": "a6421639f9d7b51cfe8ca48ae526c98d02524143de6b9558fd5a8a2a7def69aa"
+    },
+    {
+      "path": "site/data/snapshot-manifest.json",
+      "sha256": "0f83d48b77368926b17d30b2fca584adaa2eb6bc9fa69bacd3ba39626a5f959e"
+    }
+  ],
+  "limitations": [
+    "Counts and ID resolution establish structural consistency, not factual truth.",
+    "Curated evidence paths are not exhaustive literature coverage.",
+    "No source paper was re-evaluated and no clinical effectiveness was tested."
+  ],
+  "recommendations": [
+    "Keep ID checks in publication CI.",
+    "Show source-access and evidence limits beside research claims.",
+    "Separate structural graph validity from scientific support."
+  ]
+}

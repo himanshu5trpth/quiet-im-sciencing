@@ -1,0 +1,9 @@
+{
+  "name": "quiet-im-sciencing",
+  "version": "0.2.0",
+  "description": "Coordinate research and implementation with shared JSON-LD, testable hypotheses, structured analysis, and evidence checks.",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "title": "Measure the actual graph",
+    "command": "qis run-check --cwd $QIS_SOURCE\\experiments\\world-model-demo\\repository urn:qis:task:7b336977669c434bbb90751999979ebd urn:qis:check:e580292d489d468b88d36d1217eb3578 -- python $QIS_SOURCE\\scripts\\audit_world_model_repo.py $QIS_SOURCE\\experiments\\world-model-demo\\repository --output $QIS_SOURCE\\experiments\\repository-analysis\\audit.json",
+    "stdout": "{\n  \"status\": \"passed\",\n  \"exitCode\": 0,\n  \"timedOut\": false,\n  \"artifact\": \"$QIS_SOURCE\\\\experiments\\\\repository-analysis\\\\check-results\\\\ea50194abc6540c1a829072b869fb653.json\",\n  \"sha256\": \"368dee047fb5c7acf318520ae99a99375e571c26648814c5c5e8b647a0dd50fc\",\n  \"stale\": false\n}",
+    "stderr": "",
+    "returncode": 0
+  },
+  {
+    "title": "Run existing publication tests",
+    "command": "qis run-check --cwd $QIS_SOURCE\\experiments\\world-model-demo\\repository --timeout 120 urn:qis:task:113c04cde64c44c887eaca9b8ae0a577 urn:qis:check:9f413152764e4a2f82eda6f0756809b6 -- python -m unittest discover -s tools -p test_*.py -v",
+    "stdout": "{\n  \"status\": \"passed\",\n  \"exitCode\": 0,\n  \"timedOut\": false,\n  \"artifact\": \"$QIS_SOURCE\\\\experiments\\\\repository-analysis\\\\check-results\\\\a10807a929874cfaa3a444e77d794ad9.json\",\n  \"sha256\": \"9b759becb00a7a258deada54a644d7de1bbb63938cc3c9a9b333966d6b6104c1\",\n  \"stale\": false\n}",
+    "stderr": "",
+    "returncode": 0
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "name": "qis",
+  "interface": {
+    "displayName": "Quiet, I'm Sciencing"
+  },
+  "plugins": [
+    {
+      "name": "quiet-im-sciencing",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "quiet-im-sciencing",
+  "version": "0.2.0",
+  "description": "Coordinate research and implementation with shared JSON-LD, testable hypotheses, structured analysis, and evidence checks.",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/himanshu5trpth/quiet-im-sciencing",
+  "keywords": [
+    "research",
+    "agents",
+    "verification",
+    "json-ld",
+    "hypergraph",
+    "hypothesis"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Quiet, I'm Sciencing",
+        "shortDescription": "Research. Build. Bring proof.",
+        "longDescription": "Coordinate research and implementation with shared JSON-LD, testable hypotheses, structured analysis, and evidence checks.",
+        "developerName": "Himanshu Tripathi",
+        "category": "Productivity",
+        "capabilities": [],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png",
+        "defaultPrompt": "Use Quiet, I am Sciencing to investigate and verify this project."
+      }
+    }
+  }
+}

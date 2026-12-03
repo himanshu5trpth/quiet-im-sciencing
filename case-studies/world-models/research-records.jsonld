@@ -1,0 +1,372 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": "urn:quiet-im-sciencing:vocab:",
+    "prov": "http://www.w3.org/ns/prov#",
+    "members": {
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "owner": {
+      "@type": "@id"
+    },
+    "task": {
+      "@type": "@id"
+    },
+    "check": {
+      "@type": "@id"
+    },
+    "sender": {
+      "@type": "@id"
+    },
+    "recipient": {
+      "@type": "@id"
+    },
+    "replyTo": {
+      "@type": "@id"
+    },
+    "message": {
+      "@type": "@id"
+    },
+    "subject": {
+      "@type": "@id"
+    },
+    "dependencies": {
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "checks": {
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "evidence": {
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "sources": {
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "hypothesis": {
+      "@type": "@id"
+    },
+    "claim": {
+      "@type": "@id"
+    },
+    "analysis": {
+      "@type": "@id"
+    },
+    "hypotheses": {
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "claims": {
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "inputs": {
+      "@type": "@id",
+      "@container": "@set"
+    }
+  },
+  "@id": "urn:qis:run:d93a8f42cd8944a3b6148a83f8770863",
+  "schemaVersion": "0.1.0",
+  "goal": {
+    "state": "known",
+    "value": "Verify published WorldModels graph integrity and traceability"
+  },
+  "sources": [
+    {
+      "@id": "urn:qis:source:d3220e569ecc486793df640defcacf26",
+      "@type": "Source",
+      "createdAt": "2026-12-03T01:42:05.427403+00:00",
+      "title": "Published graph and evidence snapshot",
+      "location": "https://github.com/himanshu5trpth/healthcare-world-model-kg/blob/d6fdcaaecd75c997ac03553ca3caf96092331694/site/data/snapshot-manifest.json",
+      "locator": "counts, graph input files, and architecture-evidence.json",
+      "accessedAt": "2026-12-03T01:42:05.427403+00:00"
+    }
+  ],
+  "claims": [
+    {
+      "@id": "urn:qis:claim:cca0c4f8030a4c5a9b8b0cc0000d8866",
+      "@type": "Claim",
+      "createdAt": "2026-12-03T01:42:06.140254+00:00",
+      "body": "Graph node and edge IDs are unique and every endpoint resolves.",
+      "sources": [
+        "urn:qis:source:d3220e569ecc486793df640defcacf26"
+      ],
+      "verificationState": "supported"
+    },
+    {
+      "@id": "urn:qis:claim:aac7b2d551fe4934b8ac3e7cf3e31e7c",
+      "@type": "Claim",
+      "createdAt": "2026-12-03T01:42:06.877360+00:00",
+      "body": "Every published architecture evidence reference resolves.",
+      "sources": [
+        "urn:qis:source:d3220e569ecc486793df640defcacf26"
+      ],
+      "verificationState": "supported"
+    },
+    {
+      "@id": "urn:qis:claim:af6114bc9cfd41459fc32f7c37229afa",
+      "@type": "Claim",
+      "createdAt": "2026-12-03T01:42:07.625106+00:00",
+      "body": "Published manifest counts match the measured graph.",
+      "sources": [
+        "urn:qis:source:d3220e569ecc486793df640defcacf26"
+      ],
+      "verificationState": "supported"
+    }
+  ],
+  "hypotheses": [
+    {
+      "@id": "urn:qis:hypothesis:db0735d970f64c409b81362b05f249ab",
+      "@type": "Hypothesis",
+      "createdAt": "2026-12-03T01:42:06.366356+00:00",
+      "title": "Graph integrity",
+      "statement": "Graph node and edge IDs are unique and every endpoint resolves.",
+      "claim": "urn:qis:claim:cca0c4f8030a4c5a9b8b0cc0000d8866",
+      "sources": [
+        "urn:qis:source:d3220e569ecc486793df640defcacf26"
+      ],
+      "assumptions": [
+        "The checked Git commit defines the publication snapshot."
+      ],
+      "limitations": [
+        "Structural checks do not establish factual or clinical validity."
+      ],
+      "status": "supported",
+      "tests": [
+        "urn:qis:check:e580292d489d468b88d36d1217eb3578"
+      ],
+      "plan": {
+        "prediction": "Duplicates and missing endpoints equal zero.",
+        "method": "Read the original JSONL and manifest; count IDs and resolve references.",
+        "criterion": "Duplicates and missing endpoints equal zero.",
+        "falsifier": "Any observed mismatch or unresolved ID contradicts the stated claim.",
+        "plannedAt": "2026-12-03T01:42:06.625487+00:00"
+      },
+      "analysis": "urn:qis:analysis:e5c36f3b535f4a83abb90bb6d9265978",
+      "conclusion": "graphIntegrity=True at commit d6fdcaaecd75; conclusion limited to structural consistency.",
+      "history": [
+        {
+          "at": "2026-12-03T01:42:06.366356+00:00",
+          "action": "proposed",
+          "reason": "Idea recorded before test planning"
+        },
+        {
+          "at": "2026-12-03T01:42:06.625487+00:00",
+          "action": "planned",
+          "reason": "Initial prospective plan"
+        },
+        {
+          "at": "2026-12-03T01:42:13.413347+00:00",
+          "action": "tested",
+          "reason": "Executed measurements inspected"
+        },
+        {
+          "at": "2026-12-03T01:42:15.181787+00:00",
+          "action": "supported",
+          "reason": "graphIntegrity=True at commit d6fdcaaecd75; conclusion limited to structural consistency."
+        }
+      ],
+      "updatedAt": "2026-12-03T01:42:15.181787+00:00"
+    },
+    {
+      "@id": "urn:qis:hypothesis:736d932e20844fdc93f42ae420163bc3",
+      "@type": "Hypothesis",
+      "createdAt": "2026-12-03T01:42:07.112413+00:00",
+      "title": "Evidence traceability",
+      "statement": "Every published architecture evidence reference resolves.",
+      "claim": "urn:qis:claim:aac7b2d551fe4934b8ac3e7cf3e31e7c",
+      "sources": [
+        "urn:qis:source:d3220e569ecc486793df640defcacf26"
+      ],
+      "assumptions": [
+        "The checked Git commit defines the publication snapshot."
+      ],
+      "limitations": [
+        "Structural checks do not establish factual or clinical validity."
+      ],
+      "status": "supported",
+      "tests": [
+        "urn:qis:check:e580292d489d468b88d36d1217eb3578"
+      ],
+      "plan": {
+        "prediction": "Missing architecture node and edge references equal zero.",
+        "method": "Read the original JSONL and manifest; count IDs and resolve references.",
+        "criterion": "Missing architecture node and edge references equal zero.",
+        "falsifier": "Any observed mismatch or unresolved ID contradicts the stated claim.",
+        "plannedAt": "2026-12-03T01:42:07.370295+00:00"
+      },
+      "analysis": "urn:qis:analysis:e5c36f3b535f4a83abb90bb6d9265978",
+      "conclusion": "architectureReferencesResolve=True at commit d6fdcaaecd75; conclusion limited to structural consistency.",
+      "history": [
+        {
+          "at": "2026-12-03T01:42:07.112413+00:00",
+          "action": "proposed",
+          "reason": "Idea recorded before test planning"
+        },
+        {
+          "at": "2026-12-03T01:42:07.370295+00:00",
+          "action": "planned",
+          "reason": "Initial prospective plan"
+        },
+        {
+          "at": "2026-12-03T01:42:13.717426+00:00",
+          "action": "tested",
+          "reason": "Executed measurements inspected"
+        },
+        {
+          "at": "2026-12-03T01:42:15.584130+00:00",
+          "action": "supported",
+          "reason": "architectureReferencesResolve=True at commit d6fdcaaecd75; conclusion limited to structural consistency."
+        }
+      ],
+      "updatedAt": "2026-12-03T01:42:15.584130+00:00"
+    },
+    {
+      "@id": "urn:qis:hypothesis:5a8a85519cd64090ba8fa36841eb359c",
+      "@type": "Hypothesis",
+      "createdAt": "2026-12-03T01:42:07.886715+00:00",
+      "title": "Reported counts",
+      "statement": "Published manifest counts match the measured graph.",
+      "claim": "urn:qis:claim:af6114bc9cfd41459fc32f7c37229afa",
+      "sources": [
+        "urn:qis:source:d3220e569ecc486793df640defcacf26"
+      ],
+      "assumptions": [
+        "The checked Git commit defines the publication snapshot."
+      ],
+      "limitations": [
+        "Structural checks do not establish factual or clinical validity."
+      ],
+      "status": "supported",
+      "tests": [
+        "urn:qis:check:e580292d489d468b88d36d1217eb3578"
+      ],
+      "plan": {
+        "prediction": "Measured node and edge totals equal reported counts.",
+        "method": "Read the original JSONL and manifest; count IDs and resolve references.",
+        "criterion": "Measured node and edge totals equal reported counts.",
+        "falsifier": "Any observed mismatch or unresolved ID contradicts the stated claim.",
+        "plannedAt": "2026-12-03T01:42:08.179454+00:00"
+      },
+      "analysis": "urn:qis:analysis:e5c36f3b535f4a83abb90bb6d9265978",
+      "conclusion": "publishedCountsMatch=True at commit d6fdcaaecd75; conclusion limited to structural consistency.",
+      "history": [
+        {
+          "at": "2026-12-03T01:42:07.886715+00:00",
+          "action": "proposed",
+          "reason": "Idea recorded before test planning"
+        },
+        {
+          "at": "2026-12-03T01:42:08.179454+00:00",
+          "action": "planned",
+          "reason": "Initial prospective plan"
+        },
+        {
+          "at": "2026-12-03T01:42:14.052293+00:00",
+          "action": "tested",
+          "reason": "Executed measurements inspected"
+        },
+        {
+          "at": "2026-12-03T01:42:16.004296+00:00",
+          "action": "supported",
+          "reason": "publishedCountsMatch=True at commit d6fdcaaecd75; conclusion limited to structural consistency."
+        }
+      ],
+      "updatedAt": "2026-12-03T01:42:16.004296+00:00"
+    }
+  ],
+  "analyses": [
+    {
+      "@id": "urn:qis:analysis:e5c36f3b535f4a83abb90bb6d9265978",
+      "@type": "Analysis",
+      "createdAt": "2026-12-03T01:42:14.433724+00:00",
+      "title": "Does the published graph support its structural traceability claims?",
+      "question": "Does the published graph support its structural traceability claims?",
+      "method": "Compare deduplicated IDs, endpoint membership, architecture references, and reported counts.",
+      "inputs": [
+        "urn:qis:source:d3220e569ecc486793df640defcacf26"
+      ],
+      "sources": [
+        "urn:qis:source:d3220e569ecc486793df640defcacf26"
+      ],
+      "comparisons": [
+        "Measured totals versus manifest totals; missing-reference counts versus zero."
+      ],
+      "assumptions": [
+        "This is a bounded repository verification, not a blinded study."
+      ],
+      "limitations": [
+        "A resolved link can still cite weak or incorrect evidence.",
+        "Curated paths do not establish exhaustive literature coverage."
+      ],
+      "hypotheses": [
+        "urn:qis:hypothesis:db0735d970f64c409b81362b05f249ab",
+        "urn:qis:hypothesis:736d932e20844fdc93f42ae420163bc3",
+        "urn:qis:hypothesis:5a8a85519cd64090ba8fa36841eb359c"
+      ],
+      "claims": [
+        "urn:qis:claim:cca0c4f8030a4c5a9b8b0cc0000d8866",
+        "urn:qis:claim:aac7b2d551fe4934b8ac3e7cf3e31e7c",
+        "urn:qis:claim:af6114bc9cfd41459fc32f7c37229afa"
+      ],
+      "checks": [
+        "urn:qis:check:e580292d489d468b88d36d1217eb3578",
+        "urn:qis:check:9f413152764e4a2f82eda6f0756809b6"
+      ],
+      "findings": [
+        "totalNodes: 40324",
+        "uniqueNodes: 40324",
+        "totalEdges: 100905",
+        "uniqueEdges: 100905",
+        "missingGraphEndpoints: 0",
+        "architectureComponents: 15",
+        "architectureNodeReferences: 1327",
+        "architectureEdgeReferences: 1057",
+        "missingArchitectureNodes: 0",
+        "missingArchitectureEdges: 0",
+        "reportedTotalNodes: 40324",
+        "reportedEdges: 100905",
+        "snapshotHashMatches: True"
+      ],
+      "evidence": [
+        "urn:qis:evidence:b375d203d2b94c209dc4c6e780d6a42b",
+        "urn:qis:evidence:6e70174e3446415cac64f50e765c4598"
+      ],
+      "status": "completed",
+      "history": [
+        {
+          "at": "2026-12-03T01:42:14.433724+00:00",
+          "action": "draft",
+          "reason": "Analysis recorded"
+        },
+        {
+          "at": "2026-12-03T01:42:14.800301+00:00",
+          "action": "completed",
+          "reason": "Executed evidence and scope checked"
+        }
+      ],
+      "updatedAt": "2026-12-03T01:42:14.800301+00:00"
+    }
+  ],
+  "hyperedges": [
+    {
+      "@id": "urn:qis:hyperedge:48a8a46371da4bbe9172af1abaa5afaf",
+      "@type": "Hyperedge",
+      "createdAt": "2026-12-03T01:42:16.430378+00:00",
+      "title": "Repository traceability analysis",
+      "members": [
+        "urn:qis:analysis:e5c36f3b535f4a83abb90bb6d9265978",
+        "urn:qis:source:d3220e569ecc486793df640defcacf26",
+        "urn:qis:hypothesis:db0735d970f64c409b81362b05f249ab",
+        "urn:qis:hypothesis:736d932e20844fdc93f42ae420163bc3",
+        "urn:qis:hypothesis:5a8a85519cd64090ba8fa36841eb359c"
+      ],
+      "status": "active"
+    }
+  ],
+  "recordKind": "Published research excerpt; not a resumable workspace. Executable evidence is in executions.json."
+}

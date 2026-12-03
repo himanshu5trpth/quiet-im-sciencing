@@ -1,0 +1,42 @@
+[
+  {
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools",
+      "-p",
+      "test_*.py",
+      "-v"
+    ],
+    "cwd": "$QIS_SOURCE\\experiments\\world-model-demo\\repository",
+    "startedAt": "2026-12-03T01:42:10.702220+00:00",
+    "finishedAt": "2026-12-03T01:42:13.115040+00:00",
+    "exitCode": 0,
+    "timedOut": false,
+    "stdout": "",
+    "stderr": "test_architecture_evidence_validation (test_prepare_web.PublicSnapshotTests.test_architecture_evidence_validation) ... ok\ntest_architecture_svg_rejects_dark_inversion (test_prepare_web.PublicSnapshotTests.test_architecture_svg_rejects_dark_inversion) ... ok\ntest_dangling_and_duplicate_ids_fail (test_prepare_web.PublicSnapshotTests.test_dangling_and_duplicate_ids_fail) ... ok\ntest_doi_and_existing_source_links (test_prepare_web.PublicSnapshotTests.test_doi_and_existing_source_links) ... ok\ntest_published_graph_full_coverage_and_evidence_validation (test_prepare_web.PublicSnapshotTests.test_published_graph_full_coverage_and_evidence_validation) ... ok\ntest_published_svg_crisp_light_rendering (test_prepare_web.PublicSnapshotTests.test_published_svg_crisp_light_rendering) ... ok\ntest_vendored_katex_assets_and_github_pages_readiness (test_prepare_web.PublicSnapshotTests.test_vendored_katex_assets_and_github_pages_readiness) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 2.131s\n\nOK\n",
+    "task": "urn:qis:task:113c04cde64c44c887eaca9b8ae0a577",
+    "check": "urn:qis:check:9f413152764e4a2f82eda6f0756809b6"
+  },
+  {
+    "command": [
+      "python",
+      "$QIS_SOURCE\\scripts\\audit_world_model_repo.py",
+      "$QIS_SOURCE\\experiments\\world-model-demo\\repository",
+      "--output",
+      "$QIS_SOURCE\\experiments\\repository-analysis\\audit.json"
+    ],
+    "cwd": "$QIS_SOURCE\\experiments\\world-model-demo\\repository",
+    "startedAt": "2026-12-03T01:42:08.470322+00:00",
+    "finishedAt": "2026-12-03T01:42:10.424196+00:00",
+    "exitCode": 0,
+    "timedOut": false,
+    "stdout": "{\n  \"repository\": \"himanshu5trpth/healthcare-world-model-kg\",\n  \"measurements\": {\n    \"totalNodes\": 40324,\n    \"uniqueNodes\": 40324,\n    \"totalEdges\": 100905,\n    \"uniqueEdges\": 100905,\n    \"missingGraphEndpoints\": 0,\n    \"architectureComponents\": 15,\n    \"architectureNodeReferences\": 1327,\n    \"architectureEdgeReferences\": 1057,\n    \"missingArchitectureNodes\": 0,\n    \"missingArchitectureEdges\": 0,\n    \"reportedTotalNodes\": 40324,\n    \"reportedEdges\": 100905,\n    \"snapshotHashMatches\": true\n  },\n  \"results\": {\n    \"graphIntegrity\": true,\n    \"architectureReferencesResolve\": true,\n    \"publishedCountsMatch\": true,\n    \"snapshotHashMatches\": true\n  },\n  \"missingEndpointExamples\": [],\n  \"missingArchitectureNodeExamples\": [],\n  \"missingArchitectureEdgeExamples\": [],\n  \"inputFiles\": [\n    {\n      \"path\": \"site/data/graph/nodes.jsonl\",\n      \"sha256\": \"4a974e2a6fd8a9de7a74c2a17b91dd2fdb3a13c747dc41121572e1e1536d0d2a\"\n    },\n    {\n      \"path\": \"site/data/graph/catalog_nodes.jsonl\",\n      \"sha256\": \"3db61d64aaa68ca235ca7743fdbacc61d0d634401bbb0b4822a3ff3ee22ebfcf\"\n    },\n    {\n      \"path\": \"site/data/graph/edges.jsonl\",\n      \"sha256\": \"a50858fddb8e7278a7a7eb5a480930e82762c9294198f5b1899d72394bec4a8a\"\n    },\n    {\n      \"path\": \"site/data/architecture-evidence.json\",\n      \"sha256\": \"a6421639f9d7b51cfe8ca48ae526c98d02524143de6b9558fd5a8a2a7def69aa\"\n    },\n    {\n      \"path\": \"site/data/snapshot-manifest.json\",\n      \"sha256\": \"0f83d48b77368926b17d30b2fca584adaa2eb6bc9fa69bacd3ba39626a5f959e\"\n    }\n  ],\n  \"limitations\": [\n    \"Counts and ID resolution establish structural consistency, not factual truth.\",\n    \"Curated evidence paths are not exhaustive literature coverage.\",\n    \"No source paper was re-evaluated and no clinical effectiveness was tested.\"\n  ],\n  \"recommendations\": [\n    \"Keep ID checks in publication CI.\",\n    \"Show source-access and evidence limits beside research claims.\",\n    \"Separate structural graph validity from scientific support.\"\n  ]\n}",
+    "stderr": "",
+    "task": "urn:qis:task:7b336977669c434bbb90751999979ebd",
+    "check": "urn:qis:check:e580292d489d468b88d36d1217eb3578"
+  }
+]

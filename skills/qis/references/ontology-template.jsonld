@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": "urn:quiet-im-sciencing:",
+    "prov": "http://www.w3.org/ns/prov#",
+    "members": {"@type": "@id", "@container": "@set"},
+    "source": {"@type": "@id"},
+    "owner": {"@type": "@id"}
+  },
+  "@id": "urn:quiet-im-sciencing:ontology:template",
+  "@type": "Ontology",
+  "types": ["Project", "Requirement", "Agent", "Task", "Rule", "Check", "Source", "Claim", "Evidence", "Hypothesis", "Experiment", "File", "Change", "Decision", "Message", "Hyperedge", "Concept"],
+  "relations": ["supports", "contradicts", "dependsOn", "assignedTo", "derivedFrom", "supersedes", "combines", "informs"],
+  "domain": {"state": "unknown", "value": null},
+  "domainTerms": {"state": "not-collected", "value": []},
+  "constraints": {"state": "not-collected", "value": []},
+  "projectSpecificTypes": {},
+  "projectSpecificRelations": [],
+  "views": [
+    {"name": "project", "description": "Files, requirements, decisions, and dated changes"},
+    {"name": "literature", "description": "Sources, claims, evidence, and higher-order concept groups"},
+    {"name": "current-task", "description": "Derived view of records relevant to the selected task"},
+    {"name": "current-project", "description": "Derived view of active records across the project"}
+  ],
+  "missingValueStates": ["unknown", "not-collected", "confirmed-empty", "not-applicable"]
+}

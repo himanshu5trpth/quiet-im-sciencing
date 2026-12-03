@@ -1,0 +1,13 @@
+{
+  "name": "qis",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "plugins": [
+    {
+      "name": "quiet-im-sciencing",
+      "source": "./",
+      "description": "Coordinate research and implementation with shared JSON-LD, testable hypotheses, structured analysis, and evidence checks."
+    }
+  ]
+}

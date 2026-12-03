@@ -1,0 +1,16 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "quiet-im-sciencing",
+  "displayName": "Quiet, I'm Sciencing",
+  "version": "0.2.0",
+  "description": "Coordinate research and implementation with shared JSON-LD, testable hypotheses, structured analysis, and evidence checks.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/himanshu5trpth/quiet-im-sciencing",
+  "suggestedPrompts": [
+    "Plan and verify this research task."
+  ]
+}
